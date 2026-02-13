@@ -1,0 +1,15 @@
+load("@rules_rust//cargo:defs.bzl", "cargo_build_script")
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+
+cargo_build_script(
+    name = "linux_build_script",
+    srcs = ["build.rs"],
+    target_compatible_with = ["@platforms//os:linux"],
+)
+
+rust_binary(
+    name = "linux_hello",
+    srcs = ["src/main.rs"],
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = [":linux_build_script"],
+)
